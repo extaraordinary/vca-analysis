@@ -1,22 +1,23 @@
 # VCA Calculator
 
-A Python implementation of Virtual Crystal Approximation (VCA) for calculating properties of binary and ternary oxide solid solutions.
+A simple Python implementation of Virtual Crystal Approximation for calculating properties of binary and ternary oxide solid solutions.
 
 ## Overview
 
-Virtual Crystal Approximation is a theoretical method used to estimate the properties of solid solutions by assuming linear interpolation between the end-member compounds. This calculator implements VCA for:
+The Virtual Crystal Approximation (VCA) is a computational method for studying disordered alloys and solid solutions without using expensive supercell calculations and by assuming linear interpolation between the end-member compounds. The core idea involves creating fictitious 'virtual atoms' that interpolate between parent compounds. VCA is an alternative to computationally expensive supercell calculations with explicit disorder. This employment simplifies calculations by neglecting considerations of short-range order.
+
+This calculator is a very simplified test case that implements VCA for:
 
 - **Binary systems**: A₁₋ₓBₓO (e.g., Mg₁₋ₓNiₓO)
 - **Ternary systems**: AₓBᵧCᵧO where x + y + z = 1 (e.g., MgₓNiᵧCoᵧO)
 
 ## Features
 
-- ✅ Property calculation using Vegard's law
-- ✅ Built-in database of oxide properties (MgO, NiO, CoO)
-- ✅ Interactive plotting for binary and ternary systems
-- ✅ JSON export functionality
-- ✅ Extensible design for adding new oxides
-- ✅ Comprehensive error handling and validation
+- Property calculation using Vegard's law
+- Built-in database of the sample oxide systems (MgO, NiO, CoO)
+- Interactive plotting for binary and ternary systems
+- JSON export functionality
+- Extensible design for adding new oxides
 
 ## Installation
 
@@ -71,7 +72,7 @@ bulk_moduli = binary_results['bulk_modulus']
 ternary_compositions = [
     (1.0, 0.0, 0.0),  # Pure MgO
     (0.5, 0.5, 0.0),  # 50-50 MgO-NiO
-    (1/3, 1/3, 1/3),  # Equal mixture
+    (1/3, 1/3, 1/3),  # Equimolar ternary composition
 ]
 
 # Calculate properties
@@ -153,43 +154,10 @@ VCA makes several assumptions that may not hold for real systems:
 vca-calculator/
 ├── README.md                  # Project documentation
 ├── requirements.txt           # Python dependencies
-├── vca_calculator.py         # Main VCA calculator class
-├── examples/                 # Usage examples
-│   ├── binary_example.py
-│   └── ternary_example.py
-└── data/                     # Data files
+├── vca_calculator.py          # Main VCA calculator class
+├── examples/                  # Usage examples
+│   ├── binary-vca.py
+│   └── ternary-vca.py
+└── data/                      # Data files
     └── oxide_properties.json
-```
-
-## Contributing
-
-Contributions are welcome! Please feel free to:
-
-1. Fork the repository
-2. Create a feature branch
-3. Make your changes
-4. Add tests if applicable
-5. Submit a pull request
-
-## License
-
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
-
-## Acknowledgments
-
-- Based on Vegard's law and virtual crystal approximation theory
-- Oxide property data compiled from various crystallographic databases
-- Inspired by materials science applications in solid solution modeling
-
-## Citation
-
-If you use this calculator in your research, please consider citing:
-
-```bibtex
-@software{vca_calculator,
-  title={VCA Calculator: Virtual Crystal Approximation for Oxide Systems},
-  author={Your Name},
-  year={2025},
-  url={https://github.com/yourusername/vca-calculator}
-}
 ```
